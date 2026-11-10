@@ -14,7 +14,7 @@ KNOWN_CAUSE_GROUPS = {
     "unknown",
     "weather",
 }
-NUMERIC_FEATURES = ["hour_of_day", "day_of_week", "is_rush_hour", "n_stations"]
+NUMERIC_FEATURES = ["hour_of_day", "day_of_week", "is_rush_hour", "n_stations", "hours_affected"]
 CATEGORICAL_FEATURES = ["cause_group"]
 
 
@@ -46,6 +46,14 @@ def n_stations(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def hours_affected(df: pd.DataFrame) -> pd.DataFrame:
+    """Number of clock hours the disruption touched: a proxy for how many trains it hit."""
+    first_hour = df["start_time"].dt.floor("h")
+    last_hour = df["end_time"].dt.floor("h")
+    df["hours_affected"] = (last_hour - first_hour).dt.total_seconds() / 3600 + 1
+    return df
+
+
 def cause_group(df: pd.DataFrame) -> pd.DataFrame:
     df["cause_group"] = df["cause_group"].fillna("unknown")
     unexpected = set(df["cause_group"]) - KNOWN_CAUSE_GROUPS
@@ -61,5 +69,6 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     out = day_of_week(out)
     out = is_rush_hour(out)
     out = n_stations(out)
+    out = hours_affected(out)
     out = cause_group(out)
     return out
