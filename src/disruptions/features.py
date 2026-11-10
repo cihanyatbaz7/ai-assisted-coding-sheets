@@ -32,7 +32,7 @@ def day_of_week(df: pd.DataFrame) -> pd.DataFrame:
 def is_rush_hour(df: pd.DataFrame) -> pd.DataFrame:
     """Weekdays from 07:00 to 08:59 and from 16:00 to 17:59."""
     start = df["start_time"].dt
-    df["is_rush_hour"] = (start.day_of_week <= 5) & start.hour.isin(RUSH_HOURS)
+    df["is_rush_hour"] = (start.day_of_week < 5) & start.hour.isin(RUSH_HOURS)
     return df
 
 

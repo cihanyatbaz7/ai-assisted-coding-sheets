@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "raw" / "disruptions-2025.csv"
-EXPECTED_FAILED_TESTS = 1
+EXPECTED_FAILED_TESTS = 0
 
 
 def version_of(tool: str) -> str | None:
