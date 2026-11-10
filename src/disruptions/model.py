@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 def make_target(df: pd.DataFrame) -> pd.Series:
     """1 when the disruption lasted longer than 60 minutes, else 0."""
-    return (df["duration_minutes"] >= LONG_DISRUPTION_MINUTES).astype(int)
+    return (df["duration_minutes"] > LONG_DISRUPTION_MINUTES).astype(int)
 
 
 def chronological_split(

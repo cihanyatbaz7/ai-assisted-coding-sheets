@@ -8,6 +8,11 @@ def test_make_target_marks_long_disruptions():
     assert make_target(df).tolist() == [0, 0, 1, 1]
 
 
+def test_make_target_does_not_count_exactly_60_minutes_as_long():
+    df = pd.DataFrame({"duration_minutes": [59, 60, 61]})
+    assert make_target(df).tolist() == [0, 0, 1]
+
+
 def test_chronological_split_trains_on_the_earliest_rows():
     df = pd.DataFrame(
         {
