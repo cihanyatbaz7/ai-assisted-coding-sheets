@@ -8,20 +8,16 @@ from disruptions.features import (
     cause_group,
     day_of_week,
     hour_of_day,
-    hours_affected,
     is_rush_hour,
     n_stations,
 )
 
 
-def make_df(start_times, station_codes=None, cause_groups=None, end_times=None):
+def make_df(start_times, station_codes=None, cause_groups=None):
     n = len(start_times)
-    starts = pd.to_datetime(start_times)
-    ends = pd.to_datetime(end_times) if end_times else starts + pd.Timedelta(minutes=30)
     return pd.DataFrame(
         {
-            "start_time": starts,
-            "end_time": ends,
+            "start_time": pd.to_datetime(start_times),
             "rdt_station_codes": station_codes or ["AMR"] * n,
             "cause_group": cause_groups or ["weather"] * n,
         }
@@ -53,14 +49,6 @@ def test_is_rush_hour(start_time, expected):
 def test_n_stations():
     df = make_df(["2025-01-06 12:00:00"] * 2, station_codes=["DT, DTCP, SDM", "AMR"])
     assert n_stations(df)["n_stations"].tolist() == [3, 1]
-
-
-def test_hours_affected():
-    df = make_df(
-        ["2025-01-06 07:30:00", "2025-01-06 07:10:00"],
-        end_times=["2025-01-06 09:10:00", "2025-01-06 07:50:00"],
-    )
-    assert hours_affected(df)["hours_affected"].tolist() == [3, 1]
 
 
 def test_cause_group_fills_missing_with_unknown():
