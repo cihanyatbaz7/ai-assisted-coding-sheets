@@ -12,6 +12,7 @@ from sklearn.metrics import accuracy_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
+from disruptions.clean import clean_disruptions
 from disruptions.data import load_disruptions
 from disruptions.features import CATEGORICAL_FEATURES, NUMERIC_FEATURES, add_features
 
@@ -52,8 +53,7 @@ def build_pipeline() -> Pipeline:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     df = load_disruptions()
-    labelled = df.dropna(subset=["end_time", "duration_minutes"])
-    logger.info("Dropped %d rows without an end_time", len(df) - len(labelled))
+    labelled = clean_disruptions(df)
 
     train, test = chronological_split(add_features(labelled))
     features = NUMERIC_FEATURES + CATEGORICAL_FEATURES

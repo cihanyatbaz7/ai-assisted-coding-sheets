@@ -5,7 +5,8 @@ Predict whether a Dutch train disruption lasts longer than 60 minutes.
 The model is a logistic regression trained on the 2025 disruptions in
 `data/raw/disruptions-2025.csv`. It uses the hour and day of the week a
 disruption starts, whether it starts in rush hour, how many stations it
-affects, and its cause group. It trains on the earliest 80% of disruptions,
+affects, and its cause group. Unfinished disruptions and disruptions of 0
+minutes are left out. It trains on the earliest 80% of disruptions,
 tests on the latest 20%, and reports its accuracy next to a majority-class
 baseline.
 
