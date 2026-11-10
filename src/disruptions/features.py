@@ -36,6 +36,11 @@ def is_rush_hour(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def is_night(start_time: pd.Series) -> pd.Series:
+    """From 00:00 to 05:59."""
+    return (start_time.dt.hour < 6).rename("is_night")
+
+
 def n_stations(df: pd.DataFrame) -> pd.DataFrame:
     """Number of station codes in the comma-separated rdt_station_codes column."""
     df["n_stations"] = (
@@ -60,6 +65,7 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     out = hour_of_day(out)
     out = day_of_week(out)
     out = is_rush_hour(out)
+    out["is_night"] = is_night(out["start_time"])
     out = n_stations(out)
     out = cause_group(out)
     return out

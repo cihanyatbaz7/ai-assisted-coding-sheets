@@ -8,6 +8,7 @@ from disruptions.features import (
     cause_group,
     day_of_week,
     hour_of_day,
+    is_night,
     is_rush_hour,
     n_stations,
 )
@@ -44,6 +45,27 @@ def test_hour_and_day_of_week():
 )
 def test_is_rush_hour(start_time, expected):
     assert is_rush_hour(make_df([start_time]))["is_rush_hour"].tolist() == [expected]
+
+
+def test_is_night_on_sample_disruptions(disruptions):
+    expected = pd.Series([False, False, True], name="is_night")
+    pd.testing.assert_series_equal(is_night(disruptions["start_time"]), expected)
+    pd.testing.assert_series_equal(add_features(disruptions)["is_night"], expected)
+
+
+def test_is_night_boundaries():
+    start_time = pd.Series(
+        pd.to_datetime(
+            [
+                "2025-01-06 00:00:00",
+                "2025-01-06 05:59:00",
+                "2025-01-06 06:00:00",
+                "2025-01-06 23:59:00",
+            ]
+        )
+    )
+    expected = pd.Series([True, True, False, False], name="is_night")
+    pd.testing.assert_series_equal(is_night(start_time), expected)
 
 
 def test_n_stations():
