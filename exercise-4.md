@@ -22,7 +22,8 @@ that gap with a permission rule.
 
    This saves your work so far as a commit. Then it gets the start of this
    exercise, so that everyone works on the same code. It ends with
-   *You are at the start of exercise 4.*
+   *You are at the start of exercise 4.* If it ends with *Could not get
+   the start*, stop and ask your trainer: this exercise needs that start.
 
 2. **Start a fresh Claude.** Terminal 1 is where Claude runs. Type `/exit`
    there. Then type `claude`.

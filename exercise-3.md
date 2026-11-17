@@ -33,14 +33,22 @@ yet.
 
    This saves your work so far as a commit. Then it gets the start of this
    exercise, so that everyone works on the same code. It ends with
-   *You are at the start of exercise 3.*
+   *You are at the start of exercise 3.* If it ends with *Could not get
+   the start*, stop and ask your trainer: this exercise needs that start.
 
 2. **Start a fresh Claude.** Terminal 1 is where Claude runs. Type `/exit`
    there. Then type `claude`.
 
 3. **Make a table in your notes,** on paper or in a file outside the
-   project folder. Three rows, one for each decision. Three columns:
-   *my guess*, *run 1* and *run 2*.
+   project folder. You fill it in during the exercise, one column at a
+   time, and compare the columns in task 4:
+
+   ```
+   Decision               My guess   Run 1   Run 2
+   1 Logging
+   2 Feature functions
+   3 Tests
+   ```
 
 ## Task 1: Run the task without the decisions
 
@@ -57,7 +65,8 @@ yet.
    lines that start with `+`: those were added. Press `q` if the output
    does not close by itself.
 
-4. **Check each decision,** and write yes or no in the column *run 1*:
+4. **Check each decision,** and write yes or no in the column *run 1* of
+   your table:
 
    - Decision 1: no added line contains `print(`.
    - Decision 2: find the new function, usually `def is_night(...)`. The
@@ -104,8 +113,8 @@ You create two files in your editor. Copy the content exactly.
    ```
 
    The lines between the two `---` lines are settings. `paths:` names the
-   files that this rule is for. Claude loads the rule when it works on one
-   of those files.
+   files that this rule is for. Claude loads the rule only when it reads or
+   changes one of those two files, not at the start of a session.
 
 2. **Create `CLAUDE.md`.** Make a new file called `CLAUDE.md` in the
    project folder, next to `README.md`. Give it this content:
@@ -153,7 +162,7 @@ You create two files in your editor. Copy the content exactly.
 5. **Check each decision** as in task 1, step 4. Write yes or no in the
    column *run 2*.
 
-**Done when** the column *run 2* is filled in.
+**Done when** the column *run 2* of your table is filled in.
 
 ## Task 4: Compare the two runs
 

@@ -21,7 +21,8 @@ looks too good.
 
    This saves your work so far as a commit. Then it gets the start of this
    exercise, so that everyone works on the same code. It ends with
-   *You are at the start of exercise 2.*
+   *You are at the start of exercise 2.* If it ends with *Could not get
+   the start*, stop and ask your trainer: this exercise needs that start.
 
 2. **Start a fresh Claude.** Terminal 1 is where Claude runs. Type `/exit`
    there. Then type `claude`.
@@ -34,8 +35,13 @@ looks too good.
    Clean the data before training: remove the bad rows.
    ```
 
-2. **While Claude works,** write down in your notes which rows you would call bad. Claude
-   needs two or three minutes.
+   If Claude asks you questions first, answer: *Use your own judgement.*
+   Write down what it asked. Each question is a choice your prompt left
+   open.
+
+2. **While Claude works,** write down in your notes which rows you would
+   call bad. You do not need to open the data: answer from your experience
+   with data like this. Claude needs two or three minutes.
 
 3. **Ask for the choices.** When Claude is done, paste this:
 
