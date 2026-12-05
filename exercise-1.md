@@ -16,6 +16,11 @@ You also find a question that the code cannot answer.
   open the folder, then choose *Terminal → New Terminal* twice.
 - Terminal 1 is for Claude. Type `claude` there and press Enter. You now see
   a chat box. Prompts from this sheet go into that chat box.
+- Claude starts on Opus 5.5, the strongest model of a paid plan. It also
+  uses up your plan's limits fastest. Type `/usage` in the chat box to see how
+  much you have used. If it gets close to the limit, type `/model sonnet`:
+  Sonnet is a little less sharp, and your plan lasts much longer. You can do
+  the whole day on either model.
 - Terminal 2 is for your own commands, such as `git diff`.
 - If Claude asks for permission to change a file or to run a command, read
   what it wants to do. Then choose *Yes*, the first option. If you chose
