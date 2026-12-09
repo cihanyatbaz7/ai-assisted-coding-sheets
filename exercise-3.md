@@ -33,8 +33,11 @@ yet.
 
    This saves your work so far as a commit. Then it gets the start of this
    exercise, so that everyone works on the same code. It ends with
-   *You are at the start of exercise 3.* If it ends with *Could not get
-   the start*, stop and ask your trainer: this exercise needs that start.
+   *You are at the start of exercise 3.*
+
+   If it ends with *Could not get the start*, nothing was changed. Check
+   that you are online, then run the same command again. If it fails
+   again, do this exercise together with your neighbour, on their laptop.
 
 2. **Start a fresh Claude.** Terminal 1 is where Claude runs. Type `/exit`
    there. Then type `claude`.
@@ -116,6 +119,32 @@ You create two files in your editor. Copy the content exactly.
    files that this rule is for. Claude loads the rule only when it reads or
    changes one of those two files, not at the start of a session.
 
+   <details>
+   <summary>Prefer the terminal? On Mac or Linux, in terminal 2:</summary>
+
+   ```
+   mkdir -p .claude/rules
+   ```
+
+   ```
+   cat > .claude/rules/features.md <<'EOF'
+   ---
+   paths:
+     - "src/disruptions/features.py"
+     - "tests/test_features.py"
+   ---
+   # Feature conventions (team decisions)
+
+   - New code logs with the project logger, the way data.py does. Never use print(). Existing prints are removed in a separate change.
+   - A new feature function takes a pandas Series and returns a new Series. It never takes or changes the whole DataFrame. Older functions are converted in a separate change.
+   - Every new feature gets a test in tests/test_features.py that uses the disruptions fixture from tests/conftest.py and pandas.testing.assert_series_equal. Do not rewrite existing tests.
+   EOF
+   ```
+
+   The first command makes the folder. The second writes the file.
+
+   </details>
+
 2. **Create `CLAUDE.md`.** Make a new file called `CLAUDE.md` in the
    project folder, next to `README.md`. Give it this content:
 
@@ -132,8 +161,10 @@ You create two files in your editor. Copy the content exactly.
    points Claude to your rule file.
 
 3. **Check your two files.** In terminal 2, run `git status`. It lists
-   `.claude/rules/` and `CLAUDE.md` as new, and nothing else. If it lists
-   more, ask your trainer.
+   `.claude/rules/` and `CLAUDE.md` as new, and nothing else. If it also
+   lists a file in `src` or `tests`, task 1 was not thrown away: run the
+   two commands of task 1, step 5 again. Any other new file does not
+   belong here: delete it, or move it out of the project folder.
 
 **Done when** `git status` lists exactly those two.
 

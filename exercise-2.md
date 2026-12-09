@@ -21,8 +21,11 @@ looks too good.
 
    This saves your work so far as a commit. Then it gets the start of this
    exercise, so that everyone works on the same code. It ends with
-   *You are at the start of exercise 2.* If it ends with *Could not get
-   the start*, stop and ask your trainer: this exercise needs that start.
+   *You are at the start of exercise 2.*
+
+   If it ends with *Could not get the start*, nothing was changed. Check
+   that you are online, then run the same command again. If it fails
+   again, do this exercise together with your neighbour, on their laptop.
 
 2. **Start a fresh Claude.** Terminal 1 is where Claude runs. Type `/exit`
    there. Then type `claude`.
@@ -35,7 +38,7 @@ looks too good.
    Clean the data before training: remove the bad rows.
    ```
 
-   If Claude asks you questions first, answer: *Use your own judgement.*
+   If Claude asks you questions first, answer: "Use your own judgement."
    Write down what it asked. Each question is a choice your prompt left
    open.
 
@@ -173,7 +176,11 @@ In exercise 1, Claude may have told you that a disruption of exactly 60
 minutes counts as long. "Longer than 60 minutes" should not include it.
 
 The line is in `make_target` in `src/disruptions/model.py`. Write a prompt
-with the four parts that fixes it. Ask for a test that fails first.
+with the four parts that fixes it, in the shape of task 2. Ask for a test
+that fails first.
+
+**Done when** your new test failed before the fix, and `uv run pytest`
+passes after it.
 
 ## Closing round
 

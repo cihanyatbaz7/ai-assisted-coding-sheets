@@ -22,8 +22,11 @@ that gap with a permission rule.
 
    This saves your work so far as a commit. Then it gets the start of this
    exercise, so that everyone works on the same code. It ends with
-   *You are at the start of exercise 4.* If it ends with *Could not get
-   the start*, stop and ask your trainer: this exercise needs that start.
+   *You are at the start of exercise 4.*
+
+   If it ends with *Could not get the start*, nothing was changed. Check
+   that you are online, then run the same command again. If it fails
+   again, do this exercise together with your neighbour, on their laptop.
 
 2. **Start a fresh Claude.** Terminal 1 is where Claude runs. Type `/exit`
    there. Then type `claude`.
@@ -36,8 +39,9 @@ that gap with a permission rule.
    Copy starters/data-check/SKILL.md to .claude/skills/data-check/SKILL.md. Change nothing in the content.
    ```
 
-   Claude asks for permission, because the folder `.claude` holds its own
-   settings. Choose *Yes*.
+   The folder `starters` came with the start of this exercise: it holds
+   ready-made files for this exercise. Claude asks for permission, because
+   the folder `.claude` holds its own settings. Choose *Yes*.
 
 2. **Read the skill.** Open `.claude/skills/data-check/SKILL.md` in your
    editor. Find three things:
@@ -68,7 +72,8 @@ the `description` line.
 
 1. **Change two lines** in `.claude/skills/data-check/SKILL.md`:
 
-   - Delete the line `disable-model-invocation: true`.
+   - Delete the line `disable-model-invocation: true`. Without it, Claude
+     may start the skill by itself.
    - Replace `(you write this in task 2)`, on the line that starts with
      `description:`, with one or two sentences of your own. Say what the
      skill does and when to use it. Also say when it should not be used.
@@ -118,8 +123,9 @@ secret: it must never be sent to a model.
    Code runs at that moment. The line `autoMemoryEnabled` was there before:
    it stops Claude from keeping its own notes about this project.
 
-4. **Write three predictions** in your notes. With only this guard in
-   place, is the token stopped? Write *stopped* or *not stopped*.
+4. **Write three predictions** in your notes, one for each case below.
+   With only this guard in place, is the token stopped? Write *stopped* or
+   *not stopped*.
 
    - Case A: you paste the token into a prompt.
    - Case B: you ask Claude for the value of the token in `.env`.
@@ -183,6 +189,8 @@ secret: it must never be sent to a model.
    ```
 
    The new part is `permissions`. It says: Claude may never read `.env`.
+   The rest is the same as before: the memory setting and the hook from
+   task 3.
 
 6. **Check the file.** In terminal 2, run:
 

@@ -104,8 +104,8 @@ check the change yourself.
 **Done when** `git diff` shows one removed line and one added line in
 `src/disruptions/features.py`, and your own test run says `14 passed`.
 
-If Claude changed more than one line, tell it: *Undo everything except the
-one-line fix.*
+If Claude changed more than one line, tell it: "Undo everything except the
+one-line fix."
 
 ## Task 3: Ask about the whole project, then ask what the code cannot say
 
